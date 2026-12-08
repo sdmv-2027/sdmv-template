@@ -1,0 +1,15 @@
+# raw data stays out of Git: it is large, it may be personal, and it can be re-downloaded
+data/raw/*
+!data/raw/PUT_THE_DATA_PACK_HERE.md
+
+# notebook and Python clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# secrets (API keys) never go in Git: we use these from Week 2
+.env
+
+# environments and Quarto working files: never commit these
+.venv/
+.quarto/

@@ -1,0 +1,18 @@
+{
+    // Windows: new terminals open as a Command Prompt with the sdmv environment active.
+    // (PowerShell can't run conda's activation script on University cluster PCs.)
+    "terminal.integrated.profiles.windows": {
+        "SDMV (Command Prompt)": {
+            "path": "${env:windir}\\System32\\cmd.exe",
+            "args": ["/K", "${workspaceFolder}\\activate_sdmv.bat"],
+            "icon": "terminal-cmd"
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "SDMV (Command Prompt)",
+
+    // Keep large and generated folders out of the file watcher
+    "files.watcherExclude": {
+        "**/data/raw/**": true,
+        "**/.quarto/**": true
+    }
+}

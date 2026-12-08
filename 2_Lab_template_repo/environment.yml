@@ -1,0 +1,45 @@
+# SDMV module environment (Sports Data Management & Visualisation), draft for 2027
+# One file for cluster PCs (AppsAnywhere), the exam image and student laptops.
+# Create:  conda env create -f environment.yml
+# Use:     open the repository folder in Positron and choose the Python 3.12 (Conda: sdmv) interpreter.
+#          Terminal on Windows: activate_sdmv (Command Prompt), or conda activate sdmv in a Miniforge Prompt.
+# Source:  "Packages by week" in the SDMV Lab Skeleton (schedule v4.4)
+
+name: sdmv
+channels:
+  - conda-forge
+dependencies:
+  # --- Working and exam environment (core) ---
+  - python=3.12
+  - jupyterlab>=4.1          # fallback notebook interface; Positron is the main one
+  - ipykernel
+  - jupyterlab-git           # Git panel for the JupyterLab fallback (Positron has its own)
+
+  # --- Data handling (core) ---
+  - pandas>=2.1
+  - numpy
+  - pyarrow                  # Parquet: raw GPS, processed tables (Weeks 1-2, 5)
+  - requests                 # API pull (Week 2)
+  - openpyxl                 # cricket scorecard xlsx files (Week 4)
+
+  # --- Databases (core; SQLite itself ships with Python) ---
+  - jupysql                  # %%sql cells (Weeks 4-5, exam Section A)
+
+  # --- Visualisation (core) ---
+  - matplotlib
+  - seaborn
+  - mplsoccer                # pitch maps and pass networks (Week 7)
+  - plotly                   # interactive charts, Quarto dashboards (Weeks 8-9)
+
+  # --- Publishing (core) ---
+  - quarto>=1.4              # reports, dashboards, figure pack; bundles Typst for PDF
+
+  # --- Stretch only (nothing core depends on these) ---
+  - beautifulsoup4           # scraping the module's own static page (Week 2)
+  - python-duckdb            # SQL over Parquet (Week 5)
+  - pandera                  # validation checks (Week 1)
+  - nbstripout               # keep notebook outputs out of Git (Week 3)
+  - colorspacious            # colour-blindness simulation (Week 6)
+
+# Not in this environment: Positron and Git (AppsAnywhere on cluster PCs; install on laptops), Power BI Desktop (Windows cluster
+# PCs, Weeks 9-10), DB Browser for SQLite, Streamlit, Tableau Public (all optional).
