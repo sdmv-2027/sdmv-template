@@ -6,16 +6,23 @@ the code on **GitHub**, and use one Python environment called **sdmv** all modul
 
 ## First time (Week 1)
 
-1. On GitHub, open the module template and click **Use this template ▸ Create a new repository**.
-   Make it **Private** and call it `sdmv-project`.
-2. Clone it into a **local folder, not OneDrive** (Quarto and Git both misbehave inside OneDrive):
+1. Sign in to [GitHub](https://github.com) (create a free account with your University email if you
+   don't have one). Open the module template, **https://github.com/sdmv-2027/sdmv-template**, and click
+   **Use this template ▸ Create a new repository**. Set **Owner** to your own account, call it
+   `sdmv-project` and make it **Private**. This is your repository for the whole module.
+   In it, open **Settings ▸ Collaborators** and add the module lead's GitHub username (on Canvas), so
+   the module team can see it. Lab work is not marked.
+2. Clone **your** repository (not `sdmv-template`) into a **local folder, not OneDrive** (Quarto and
+   Git both misbehave inside OneDrive). On your repository's page, click the green **Code** button and
+   copy the **HTTPS** address. Then, in Positron, **Terminal ▸ New Terminal**:
 
    ```
    cd C:\Users\<you>
    git clone https://github.com/<your-username>/sdmv-project.git sdmv
    ```
 
-   The first push or clone opens a browser window to sign in to GitHub.
+   Paste your own address in the second line. On a Mac, use `cd ~` instead of the first line.
+   The first clone opens a browser window to sign in to GitHub. You now have a folder called `sdmv`.
 3. Tell Git who you are (once per computer):
 
    ```

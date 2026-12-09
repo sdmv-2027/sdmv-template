@@ -12,7 +12,7 @@ import argparse, os, shutil, sys, tempfile, urllib.request, zipfile
 from pathlib import Path
 
 # Set once by the module team: the GitHub repository whose releases hold the data packs
-DATA_REPO = "sdm-2027/sdmv-template"
+DATA_REPO = "sdmv-2027/sdmv-template"
 URL = "https://github.com/{repo}/releases/download/data-{week}/wyvern_data_{week}.zip"
 
 # Folders each pack must create in data/raw/ (used to check the download and to skip repeat downloads)
