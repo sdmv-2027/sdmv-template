@@ -47,9 +47,9 @@ the code on **GitHub**, and use one Python environment called **sdmv** all modul
 
 ### On a cluster PC
 
-- Start **Positron** from AppsAnywhere. The sdmv environment and Git are already available.
-  If Positron ever says `git` isn't recognised, launch **Git** from AppsAnywhere, close the Git GUI
-  window that opens (you don't need it), then restart Positron.
+- In AppsAnywhere, launch **Git** first, then **Positron**. Git opens a small Git GUI window: close it,
+  you don't need it (launching Git just makes it available to Positron). The sdmv environment is
+  already installed.
 - New terminals in this folder open as a Command Prompt with sdmv active (the prompt starts
   with `(sdmv)`). If one doesn't, type `activate_sdmv`. PowerShell can't activate conda on cluster PCs.
 - If Positron asks whether you trust the folder's authors, choose **Yes**: that lets it use the
@@ -131,7 +131,7 @@ The same in the terminal: `git add -A`, `git commit -m "your message"`, `git pus
 - *"Make sure you configure your user.name and user.email"*: run the two `git config` lines
   from setup step 3, then click **Commit** again.
 - *"No source control providers registered"*: Positron can't find Git. On a cluster PC, launch Git
-  from AppsAnywhere, close the window that opens, and restart Positron.
+  from AppsAnywhere (close the Git GUI window that opens), then restart Positron.
 - *Push rejected because the remote has changes you don't have*: click **Sync Changes** again (it
   pulls first), or run `git pull` then `git push`.
 - *Sign-in fails*: close the browser tab, click **Sync Changes** again, and sign in with the account

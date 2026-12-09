@@ -1,10 +1,10 @@
 @echo off
 rem Activates the SDMV module environment (sdmv) in a Windows Command Prompt.
-rem Type  activate_sdmv  in this folder. It looks for Miniforge in the usual places.
+rem Type  activate_sdmv  in this folder. It looks for Miniforge in the usual places, shared (University) installs first.
 rem PowerShell can't run conda's activation script on cluster PCs, so use Command Prompt.
 
 set "SDMV_CONDA="
-for %%D in ("%LOCALAPPDATA%\miniforge3" "%USERPROFILE%\miniforge3" "C:\Miniforge-all" "%ProgramData%\miniforge3" "%LOCALAPPDATA%\anaconda3" "%USERPROFILE%\anaconda3") do (
+for %%D in ("C:\Miniforge-all" "%ProgramData%\miniforge3" "%LOCALAPPDATA%\miniforge3" "%USERPROFILE%\miniforge3" "%LOCALAPPDATA%\anaconda3" "%USERPROFILE%\anaconda3") do (
     if not defined SDMV_CONDA if exist "%%~D\envs\sdmv\python.exe" if exist "%%~D\Scripts\activate.bat" set "SDMV_CONDA=%%~D"
 )
 
