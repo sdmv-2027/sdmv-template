@@ -23,12 +23,15 @@ the code on **GitHub**, and use one Python environment called **sdmv** all modul
 
    Paste your own address in the second line. On a Mac, use `cd ~` instead of the first line.
    The first clone opens a browser window to sign in to GitHub. You now have a folder called `sdmv`.
-3. Tell Git who you are (once per computer):
+3. Tell Git who you are (once per computer; on a cluster PC, again if you get the user.name error):
 
    ```
    git config --global user.name "Your Name"
    git config --global user.email "you@student.bham.ac.uk"
    ```
+
+   Use the email on your GitHub account (**GitHub ▸ Settings ▸ Emails**), so commits link to your
+   profile. To keep your email private, use the `...@users.noreply.github.com` address shown there.
 4. In Positron: **File ▸ Open Folder** and choose the repository folder.
 5. Get the Week 1 data. In Positron's terminal (**Terminal ▸ New Terminal**), run:
 
@@ -44,7 +47,9 @@ the code on **GitHub**, and use one Python environment called **sdmv** all modul
 
 ### On a cluster PC
 
-- Start **Git** and then **Positron** from AppsAnywhere. The sdmv environment is already installed.
+- Start **Positron** from AppsAnywhere. The sdmv environment and Git are already available.
+  If Positron ever says `git` isn't recognised, launch **Git** from AppsAnywhere, close the Git GUI
+  window that opens (you don't need it), then restart Positron.
 - New terminals in this folder open as a Command Prompt with sdmv active (the prompt starts
   with `(sdmv)`). If one doesn't, type `activate_sdmv`. PowerShell can't activate conda on cluster PCs.
 - If Positron asks whether you trust the folder's authors, choose **Yes**: that lets it use the
@@ -101,9 +106,37 @@ Before you download or use any data, or open an AI tool:
 
 ## Every lab ends the same way
 
-Commit and push (Positron's **Source Control** panel, or `git add`, `git commit`, `git push` in the
-terminal), and add one line to `LOG.md`. If an AI assistant helped, add a row to the AI-use log in
+Add one line to `LOG.md` (date, what you did, anything that didn't work), save everything, then
+commit and push. If an AI assistant helped, add a row to the AI-use log in
 `LOG.md` as well (Week 3 explains why).
+
+## Committing and pushing in Positron
+
+1. Save your files (**Ctrl+S**).
+2. Open the **Source Control** panel: the branch icon in the left-hand bar, or **Ctrl+Shift+G**.
+   Changed files are listed under **Changes** (M = modified, U = new).
+3. Stage the files you want to keep: hover over each and click **+** (or the **+** next to
+   **Changes** to stage them all). They move to **Staged Changes**. Never stage anything in
+   `data/raw/`: `.gitignore` hides it, so it shouldn't appear.
+4. Type a short message in the box at the top, for example `Week 1: profiled running data`, and
+   click **Commit**. If Positron offers to stage all changes and commit, **Yes** is fine.
+5. Click **Sync Changes ↑1** (or **⋯ ▸ Push**). If it asks to push and pull, click **OK**; if a
+   browser opens, sign in to GitHub.
+6. Refresh your repository on GitHub: your message should be the latest commit.
+
+The same in the terminal: `git add -A`, `git commit -m "your message"`, `git push`.
+
+**If it goes wrong**
+
+- *"Make sure you configure your user.name and user.email"*: run the two `git config` lines
+  from setup step 3, then click **Commit** again.
+- *"No source control providers registered"*: Positron can't find Git. On a cluster PC, launch Git
+  from AppsAnywhere, close the window that opens, and restart Positron.
+- *Push rejected because the remote has changes you don't have*: click **Sync Changes** again (it
+  pulls first), or run `git pull` then `git push`.
+- *Sign-in fails*: close the browser tab, click **Sync Changes** again, and sign in with the account
+  that owns the repository.
+- Don't delete and re-clone your repository to fix a problem: ask first. Almost everything can be undone.
 
 ## Data management (complete in Week 3)
 
