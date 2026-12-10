@@ -98,17 +98,17 @@ That is harmless: check for the line `Output created`.
 
 Before you download or use any data, or open an AI tool:
 
-1. **Approved data only:** Wyvern data, approved open datasets, or your approved Wyvern variant for Assessment 1.
+1. **Approved data only:** Wyvern data (including your personal Wyvern release for Assessment 1, from Week 3) and datasets on the module's approved source list.
 2. **Check licence and consent:** read a source's terms of use before you use it, and credit it.
 3. **Store safely:** raw data stays in `data/raw/`, which `.gitignore` keeps out of GitHub. Keep this repository private.
 4. **Credentials outside the repository:** API keys and passwords go in a `.env` file (git-ignored), never in a notebook or a commit.
-5. **No personal or confidential data in AI tools:** use only the University-licensed assistant, and only with synthetic or non-personal open data.
+5. **No personal or confidential data in AI tools:** use only the University-licensed assistant. Wyvern data is synthetic and may be shared with it; for real datasets that name athletes, share only code, schema and aggregated or pseudonymised extracts.
 
 ## Every lab ends the same way
 
 Add one line to `LOG.md` (date, what you did, anything that didn't work), save everything, then
 commit and push. If an AI assistant helped, add a row to the AI-use log in
-`LOG.md` as well (Week 3 explains why).
+`LOG.md` as well. Assessment 1 expects AI use and exports this log as Appendix F, so log as you go.
 
 ## Committing and pushing in Positron
 
@@ -145,4 +145,4 @@ Keep this short: a few lines under each heading for your Assessment 1 project.
 - **What data:** sources, formats, and whether any of it is about real people.
 - **Where it is stored:** which folders, and what stays out of GitHub.
 - **Who can see it:** repository access, and anyone the data is shared with.
-- **AI tools:** which tool, if any, may be used with this data, and how its use is logged.
+- **AI tools:** which tool is used with which data (Wyvern: the University-licensed assistant; real datasets: code, schema and aggregates only), and how its use is logged in `LOG.md`.
